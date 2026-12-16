@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>京産大 おすすめ食堂MAP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif; background: #fff8ee; color: #4a3728; font-size: 18px; line-height: 1.6; }
+  header { text-align: center; padding: 28px 16px 8px; }
+  h1 { font-size: 30px; color: #c7512c; }
+  .sub { font-size: 17px; margin-top: 6px; }
+  .map-wrap { max-width: 800px; margin: 16px auto; padding: 0 12px; }
+  .map { position: relative; background: linear-gradient(#dff2d8, #fdf6df); border: 3px solid #a8c686; border-radius: 24px; height: 540px; overflow: hidden; }
+  .road { position: absolute; background: #ffe98a; border-radius: 999px; }
+  .road1 { left: 6%; top: 34%; width: 88%; height: 16px; transform: rotate(-4deg); }
+  .road2 { left: 55%; top: 30%; width: 16px; height: 45%; transform: rotate(14deg); }
+  .gate { position: absolute; left: 3%; top: 18%; font-weight: bold; font-size: 15px; }
+  .building { position: absolute; transform: translate(-50%,-50%); background: #b9a7d9; color: #fff; font-weight: bold; border-radius: 14px; padding: 10px 14px; text-align: center; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,.16); }
+  .building small { display: block; font-size: 13px; font-weight: normal; }
+  .pin { position: absolute; transform: translate(-50%,-50%); background: #fff; border: 3px solid #f0a04b; border-radius: 999px; padding: 4px 10px; font-size: 15px; font-weight: bold; cursor: pointer; z-index: 3; box-shadow: 0 3px 8px rgba(0,0,0,.15); white-space: nowrap; }
+  .pin:hover, .pin.active { background: #f0a04b; color: #fff; }
+  .cards { max-width: 800px; margin: 8px auto 24px; padding: 0 12px; display: grid; gap: 14px; }
+  .card { background: #fff; border: 2px solid #f3ddba; border-radius: 18px; padding: 16px 18px; display: flex; gap: 16px; align-items: center; }
+  .card.highlight { border-color: #c7512c; box-shadow: 0 0 0 3px #f6c9a8; }
+  .emoji { font-size: 44px; }
+  .name { font-size: 22px; font-weight: bold; }
+  .place { font-size: 16px; color: #8a7460; }
+  .price { font-size: 24px; font-weight: bold; color: #c7512c; }
+  .note { font-size: 16px; }
+  .extra { max-width: 800px; margin: 0 auto 32px; padding: 0 12px; }
+  .extra-box { background: #fff3d6; border: 2px dashed #f0a04b; border-radius: 18px; padding: 16px 18px; }
+  footer { text-align: center; font-size: 14px; color: #8a7460; padding: 0 16px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍚 京産大 おすすめ食堂MAP</h1>
+  <p class="sub">オープンキャンパスに来た保護者の方へ<br>キャンパス内の食堂10軒と、代表メニューの値段（250円〜780円）です</p>
+</header>
+
+<div class="map-wrap">
+  <div class="map" id="map">
+    <div class="road road1"></div>
+    <div class="road road2"></div>
+    <div class="gate">🚪 正門</div>
+    <div class="building" style="left:30%; top:16%;">10号館<small>食堂1軒</small></div>
+    <div class="building" style="left:72%; top:12%;">雄飛館・真理館<small>食堂4軒</small></div>
+    <div class="building" style="left:58%; top:52%; background:#f0a04b;">並楽館（食堂）<small>食堂5軒</small></div>
+  </div>
+</div>
+
+<div class="cards" id="cards"></div>
+
+<div class="extra">
+  <div class="extra-box">
+    <div class="name">🚚 キッチンカー</div>
+    <p class="note">場所は日によって変わります。大学構内に出る日もあるので、当日の案内を確認してください。値段は要確認／出店の目安：平日 11:00〜17:00（お店により異なります）</p>
+  </div>
+</div>
+
+<footer>※ 値段は大学公式ページに掲載されているメニュー例です（2026年12月16日確認）。値段・営業時間は変わることがあります。最新情報は各店でご確認ください。地図は位置関係を簡略化したイラストです。</footer>
+
+<script>
+const shops = [
+  { name: "やさい食堂イチマルイチ", emoji: "🥗", place: "10号館1階", price: "代表メニュー：600円（野菜炒め定食）", hours: "平日 11:00〜14:00（13:30ラストオーダー）", note: "一人暮らしの野菜不足が心配な保護者にこそ見てほしい食堂。1日分の野菜に近い量が、定食で600円です", x: 30, y: 28 },
+  { name: "むすびキッチン", emoji: "🍙", place: "雄飛館2階", price: "代表メニュー：480円（むすびランチ）", hours: "平日 11:30〜14:00", note: "ラーニングコモンズの中にある洋食レストラン。大きな窓からピロティを眺めながら、鉄板ハンバーグなどのカフェランチが味わえます", x: 64, y: 24 },
+  { name: "すき家", emoji: "🍚", place: "真理館1階", price: "代表メニュー：450円（牛丼 並盛）", hours: "平日 10:00〜19:00／土曜 10:00〜15:00", note: "おなじみの牛丼が学内で食べられます。席数が多く（186席）、家族で座りやすいフードコート形式です", x: 80, y: 24 },
+  { name: "キッチンサン", emoji: "🍛", place: "真理館1階", price: "代表メニュー：550円〜（週替わりメニュー・丼）", hours: "平日 11:00〜14:00", note: "ボリューム満点の週替わり丼が人気。がっつり食べたい学生向けで、定食やどんぶりメニューが揃っています", x: 72, y: 33 },
+  { name: "どうとんぼり神座", emoji: "🍜", place: "真理館1階", price: "代表メニュー：760円（おいしいラーメン）", hours: "平日 11:00〜17:00（土日祝休み）", note: "白菜たっぷりのやさしいスープで、大阪で有名なラーメン店。10食堂の中では高めですが、保護者の方も満足できる味です", x: 88, y: 33 },
+  { name: "cosmic bakery cafe", emoji: "🥐", place: "並楽館2階", price: "代表メニュー：460円（ロコモコ丼弁当）", hours: "平日 11:30〜13:30", note: "約20種類のテイクアウト弁当とパンが揃うお店。持ち運んで学内の好きな場所で食べられるので、混んでいる日にも助かります", x: 44, y: 64 },
+  { name: "MIYAKO製麺", emoji: "🍥", place: "並楽館2階", price: "代表メニュー：250円（ぶっかけうどん）", hours: "平日 11:00〜14:00", note: "いちばん安く食べられるのがここ。店内で毎日製麺する本格うどんで、天ぷらをのせても500円前後です", x: 58, y: 66 },
+  { name: "ふじカツ", emoji: "🍤", place: "並楽館1階", price: "代表メニュー：780円（ふじカツ・味噌汁付）", hours: "平日 11:30〜14:00", note: "注文を受けてから1枚ずつ揚げるカツ専門店。いつでも熱々サクサクで、席も190席と広めです", x: 72, y: 64 },
+  { name: "らーめん壱馬力", emoji: "🍜", place: "並楽館1階", price: "代表メニュー：400円（油そば）", hours: "平日 11:00〜19:00／土曜 11:00〜15:00", note: "学生に大人気の油そばが看板。京都の有名ラーメン店の2号店で、化学調味料を使わないのが売りです。夜まで開いているのも安心", x: 50, y: 76 },
+  { name: "LIBRE（リブレ）", emoji: "🍽️", place: "並楽館3階", price: "代表メニュー：400円（神山ランチ）", hours: "平日 11:30〜14:00", note: "学内最大のカフェテリアで500席。ビュッフェスタイルでメニューが多く、迷ったらここが無難です", x: 66, y: 76 }
+];
+
+const map = document.getElementById("map");
+const cards = document.getElementById("cards");
+
+shops.forEach((shop, i) => {
+  const pin = document.createElement("button");
+  pin.className = "pin";
+  pin.textContent = shop.emoji + " " + shop.name;
+  pin.style.left = shop.x + "%";
+  pin.style.top = shop.y + "%";
+  pin.onclick = () => select(i);
+  map.appendChild(pin);
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.id = "card-" + i;
+  card.innerHTML = `<div class="emoji">${shop.emoji}</div>
+    <div>
+      <div class="name">${shop.name}</div>
+      <div class="place">📍 ${shop.place}</div>
+      <div class="price">${shop.price}</div>
+      <div class="place">🕐 ${shop.hours}</div>
+      <p class="note">${shop.note}</p>
+    </div>`;
+  cards.appendChild(card);
+});
+
+function select(i) {
+  document.querySelectorAll(".pin").forEach((p, j) => p.classList.toggle("active", j === i));
+  document.querySelectorAll(".card").forEach((c, j) => c.classList.toggle("highlight", j === i));
+  document.getElementById("card-" + i).scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>
